@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us - Sweet Shop</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #fff8f0; }
+    header { text-align: center; padding: 20px; background: #d2691e; color: white; }
+    nav { background: #fff; padding: 10px; border-bottom: 1px solid #ccc; text-align: center; }
+    .menu { list-style: none; display: inline-flex; gap: 20px; padding: 0; margin: 0; }
+    .menu li a { text-decoration: none; color: black; padding: 8px 12px; background: aliceblue; border-radius: 5px; }
+    .menu li a:hover { background: lightpink; transition: 0.3s; }
+    section { max-width: 800px; margin: auto; padding: 40px; text-align: center; }
+    section h1 { color: #d2691e; margin-bottom: 20px; }
+    section p { line-height: 1.6; color: #333; }
+    footer { text-align: center; padding: 20px; background: #d2691e; color: white; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>About Sweet Shop</h1>
+  </header>
+
+  <!-- ✅ Unified Navigation -->
+  <nav>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Sweet</a></li>
+      <li><a href="products.html">Bakery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li id="user-greeting"><a href="login.html">Login</a></li>
+      <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h1>Our Story</h1>
+    <p>
+      Sweet Shop began with a passion for creating delightful sweets and bakery items that bring joy to every occasion. 
+      From traditional Indian mithai to modern cakes and pastries, we blend authentic recipes with innovative flavors.
+    </p>
+    <p>
+      Our mission is simple: to make every celebration sweeter. With a commitment to quality, freshness, and customer satisfaction, 
+      we’ve grown into one of the largest sweet and bakery destinations worldwide.
+    </p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 Sweet Shop | All Rights Reserved</p>
+    <p>Email: info@sweetshop.com | Phone: +91-9876543210</p>
+  </footer>
+
+  <!-- ✅ Unified Script -->
+  <script>
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function showUserGreeting() {
+      let user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user) {
+        document.getElementById("user-greeting").innerHTML =
+          "Welcome, " + user.name + " | <a href='#' onclick='logout()'>Logout</a>";
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    // Run on page load
+    updateCartCount();
+    showUserGreeting();
+  </script>
+</body>
+</html>

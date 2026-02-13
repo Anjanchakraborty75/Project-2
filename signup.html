@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Signup - Sweet Shop</title>
+  <style>
+    body { margin: 0; font-family: sans-serif; background: #fff8f0; }
+    header { text-align: center; padding: 20px; background: #d2691e; color: white; }
+    nav { background: #fff; padding: 10px; border-bottom: 1px solid #ccc; text-align: center; }
+    .menu { list-style: none; display: inline-flex; gap: 20px; padding: 0; margin: 0; }
+    .menu li a { text-decoration: none; color: black; padding: 8px 12px; background: aliceblue; border-radius: 5px; }
+    .menu li a:hover { background: lightpink; transition: 0.3s; }
+    section { max-width: 400px; margin: 40px auto; padding: 20px; background: #fff; border: 2px solid #f4a460; border-radius: 10px; }
+    section h1 { text-align: center; color: #d2691e; margin-bottom: 20px; }
+    form { display: flex; flex-direction: column; gap: 15px; }
+    input { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+    button { padding: 10px; background: #d2691e; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; }
+    button:hover { background: #a0522d; }
+    p { text-align: center; }
+    p a { color: #d2691e; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Create Your Sweet Shop Account</h1>
+  </header>
+
+  <!-- ✅ Unified Navigation -->
+  <nav>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Sweet</a></li>
+      <li><a href="products.html">Bakery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li id="user-greeting"><a href="login.html">Login</a></li>
+      <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+
+  <section>
+    <h1>Sign Up</h1>
+    <form onsubmit="return signupUser()">
+      <input type="text" id="name" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+  </section>
+
+  <!-- ✅ Unified Script -->
+  <script>
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function signupUser() {
+      const name = document.getElementById("name").value;
+      const email = document.getElementById("email").value;
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+
+      if (password !== confirmPassword) {
+        alert("Passwords do not match!");
+        return false;
+      }
+
+      // Save user to localStorage
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      if (users.find(u => u.email === email)) {
+        alert("Email already registered. Please login.");
+        return false;
+      }
+
+      users.push({ name, email, password });
+      localStorage.setItem("users", JSON.stringify(users));
+      alert("Signup successful! You can now login.");
+      window.location.href = "login.html";
+      return false;
+    }
+
+    function showUserGreeting() {
+      let user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user) {
+        document.getElementById("user-greeting").innerHTML =
+          "Welcome, " + user.name + " | <a href='#' onclick='logout()'>Logout</a>";
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    // Run on page load
+    updateCartCount();
+    showUserGreeting();
+  </script>
+</body>
+</html>

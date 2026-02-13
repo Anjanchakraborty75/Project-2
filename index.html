@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sweet Shop - Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+      background: #fff8f0;
+    }
+
+    /* Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      background: #fff;
+      padding: 10px 20px;
+    }
+
+    #brand {
+      margin: 0;
+      font-size: 24px;
+      font-weight: bold;
+      color: #d2691e;
+    }
+
+    .promotion {
+      font-family: "Century Gothic", sans-serif;
+      font-size: 14px;
+      color: #555;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ccc;
+      padding: 10px 20px;
+      background: #fff;
+      position: fixed;
+      width: 100%;
+         top: 0%;
+    }
+
+    #search {
+      width: 100%;
+      max-width: 300px;
+      height: 35px;
+      padding: 5px;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .menu li a {
+      text-decoration: none;
+      color: black;
+      display: block;
+      padding: 8px 12px;
+      background: aliceblue;
+      border-radius: 5px;
+    }
+
+    .menu li a:hover {
+      background-color: lightpink;
+      transition: 0.3s;
+    }
+
+    /* Image Scroll */
+    .image-scroll {
+      display: flex;
+      overflow-x: auto;
+      gap: 10px;
+      scroll-behavior: smooth;
+      scroll-snap-type: x mandatory;
+      padding: 20px;
+    }
+
+    .image-scroll img {
+      flex: 0 0 auto;
+      width: 300px;
+      height: 200px;
+      border-radius: 8px;
+      scroll-snap-align: center;
+      object-fit: cover;
+    }
+
+    /* Latest Section */
+    .latest {
+      text-align: center;
+      padding: 40px;
+      background: #fff8f0;
+    }
+
+    .latest h1 {
+      margin-bottom: 20px;
+      color: #d2691e;
+    }
+
+    .latest-gallery {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .latest-gallery .item {
+      width: 200px;
+      text-align: center;
+      background: #fff;
+      border: 2px solid #f4a460;
+      border-radius: 10px;
+      padding: 10px;
+    }
+
+    .latest-gallery img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+    }
+
+    .latest-gallery p {
+      margin: 10px 0;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .latest-gallery button {
+      padding: 8px 12px;
+      background: #d2691e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .latest-gallery button:hover {
+      background: #a0522d;
+    }
+
+    /* View More */
+    .view-more {
+      margin-top: 20px;
+    }
+
+    .view-more .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      background-color: #d2691e;
+      color: white;
+      border-radius: 5px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .view-more .btn:hover {
+      background-color: #a0522d;
+      transition: 0.3s;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #d2691e;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <h1 id="brand">Sweet Shop</h1>
+    <p class="promotion">The World's Largest Sweet & Bakery Shop</p>
+     <div id="user-greeting" style="float:right; font-weight:bold; color:white;"></div>
+
+
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <form>
+      <input type="search" name="search" id="search" placeholder="Search your Sweet">
+      <input type="submit" value="Search">
+    </form>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Sweet</a></li>
+      <li><a href="products.html">Bakery</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+      <li id="user-greeting"><a href="login.html">Login</a></li>
+      <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+
+  <!-- Image Scroll -->
+  <div class="image-scroll">
+    <img src="sweet-1.jpg" alt="Sweet 1">
+    <img src="sweet-2.jpg" alt="Sweet 2">
+    <img src="sweet-3.jpg" alt="Sweet 3">
+    <img src="sweet-4.jpg" alt="Sweet 4">
+    <img src="sweet-5.jpg" alt="Sweet 5">
+  </div>
+
+  <!-- Latest Section -->
+  <section class="latest">
+    <h1>Our Latest Sweet & Bakery</h1>
+    <div class="latest-gallery">
+      <div class="item">
+        <img src="sweet-1.jpg" alt="Chocolate Sweet">
+        <p>Chocolate Delight</p>
+        <button onclick="addToCart('Chocolate Delight',150)">Add to Cart</button>
+      </div>
+      <div class="item">
+        <img src="sweet-2.jpg" alt="Fruit Cake">
+        <p>Fresh Fruit Cake</p>
+        <button onclick="addToCart('Fresh Fruit Cake',250)">Add to Cart</button>
+      </div>
+      <div class="item">
+        <img src="sweet-3.jpg" alt="Cupcake">
+        <p>Vanilla Cupcake</p>
+        <button onclick="addToCart('Vanilla Cupcake',80)">Add to Cart</button>
+      </div>
+      <div class="item">
+        <img src="sweet-4.jpg" alt="Cookies">
+        <p>Crunchy Cookies</p>
+        <button onclick="addToCart('Crunchy Cookies',120)">Add to Cart</button>
+      </div>
+    </div>
+    <div class="view-more">
+      <a href="products.html" class="btn">View More</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Sweet Shop | All Rights Reserved</p>
+    <p>Email: info@sweetshop.com | Phone: +91-9876543210</p>
+  </footer>
+
+  <!-- Cart + Greeting Script -->
+  <script>
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function addToCart(name, price) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push({ name, price });
+      localStorage.setItem("cart", JSON.stringify(cart));
+      updateCartCount();
+      alert(name + " added to cart!");
+    }
+
+    function showUserGreeting() {
+      let user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user) {
+        document.getElementById("user-greeting").innerHTML =
+          "Welcome, " + user.name + " | <a href='#' onclick='logout()'>Logout</a>";
+      }
+      else{
+         document.getElementById("user-greeting").innerHTML =
+          "<a href='login.html'>Login</a>";
+ 
+
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    // Run on page load
+    updateCartCount();
+    showUserGreeting();
+  </script>
+</body>
+</html>

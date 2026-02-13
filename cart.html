@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Sweet Shop</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      background: #fff8f0;
+    }
+
+    header {
+      text-align: center;
+      padding: 20px;
+      background: #d2691e;
+      color: white;
+    }
+
+    nav {
+      background: #fff;
+      padding: 10px;
+      border-bottom: 1px solid #ccc;
+      text-align: center;
+    }
+
+    .menu {
+      list-style: none;
+      display: inline-flex;
+      gap: 20px;
+      padding: 0;
+      margin: 0;
+    }
+
+    .menu li a {
+      text-decoration: none;
+      color: black;
+      padding: 8px 12px;
+      background: aliceblue;
+      border-radius: 5px;
+    }
+
+    .menu li a:hover {
+      background: lightpink;
+      transition: 0.3s;
+    }
+
+    .cart {
+      padding: 40px;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    table, th, td {
+      border: 1px solid #f4a460;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: center;
+    }
+
+    .remove-btn {
+      padding: 5px 10px;
+      background: crimson;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .remove-btn:hover {
+      background: darkred;
+    }
+
+    .total {
+      text-align: right;
+      font-size: 18px;
+      font-weight: bold;
+      margin-top: 20px;
+    }
+
+    .checkout-btn {
+      display: block;
+      margin: 20px auto;
+      padding: 12px 25px;
+      background: #d2691e;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .checkout-btn:hover {
+      background: #a0522d;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Your Shopping Cart</h1>
+  </header>
+
+  <!-- ✅ Unified Navigation -->
+  <nav>
+    <ul class="menu">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="products.html">Products</a></li>
+      <li id="user-greeting"><a href="login.html">Login</a></li>
+      <li><a href="cart.html">Cart 🛒 (<span id="cart-count">0</span>)</a></li>
+    </ul>
+  </nav>
+
+  <section class="cart">
+    <table id="cart-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price (₹)</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- Items will be injected here -->
+      </tbody>
+    </table>
+
+    <div class="total" id="cart-total">Total: ₹0</div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button>
+  </section>
+
+  <!-- ✅ Unified Script -->
+  <script>
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    function renderCart() {
+      const tableBody = document.querySelector("#cart-table tbody");
+      tableBody.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td>₹${item.price}</td>
+          <td><button class="remove-btn" onclick="removeItem(${index})">Remove</button></td>
+        `;
+        tableBody.appendChild(row);
+        total += item.price;
+      });
+
+      document.getElementById("cart-total").innerText = "Total: ₹" + total;
+      updateCartCount();
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      localStorage.setItem("cart", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function checkout() {
+      alert("Thank you for your purchase! Your order has been placed.");
+      cart = [];
+      localStorage.removeItem("cart");
+      renderCart();
+    }
+
+    function updateCartCount() {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      document.getElementById("cart-count").innerText = cart.length;
+    }
+
+    function showUserGreeting() {
+      let user = JSON.parse(localStorage.getItem("loggedInUser"));
+      if (user) {
+        document.getElementById("user-greeting").innerHTML =
+          "Welcome, " + user.name + " | <a href='#' onclick='logout()'>Logout</a>";
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "login.html";
+    }
+
+    // Run on page load
+    renderCart();
+    updateCartCount();
+    showUserGreeting();
+  </script>
+</body>
+</html>

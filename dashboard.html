@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Dashboard</title>
+  <link rel="stylesheet" href="deshboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <h2>Sweet Shop Dashboard</h2>
+    <button onclick="logout()">Logout</button>
+  </nav>
+
+  <section class="profile">
+    <img src="user.png" alt="Profile Picture">
+    <h3 id="username">Welcome, Anjan</h3>
+    <p>Email: anjan@example.com</p>
+  </section>
+
+  <section class="orders">
+    <h3>Order History</h3>
+    <ul id="orderList">
+      <!-- Orders will be injected here -->
+    </ul>
+  </section>
+
+  <section class="settings">
+    <h3>Settings</h3>
+    <button onclick="changePassword()">Change Password</button>
+    <button onclick="updateAddress()">Update Address</button>
+  </section>
+
+  <script src="deshboard.js"></script>
+</body>
+</html>
